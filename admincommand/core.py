@@ -45,7 +45,9 @@ def call_command(command_name, user_pk, args=None, kwargs=None):
     args = args or []
     output = StringIO()
     kwargs["stdout"] = output
+    management.call_command("dumpdata", stdout=f)
     management.call_command(command_name, *args, **kwargs)
+    
     return output.getvalue()
 
 
@@ -76,16 +78,9 @@ def run_command(command_config, validated_form, user):
     else:
         args = []
 
-    # TODO
-    # if command_config.asynchronous:
-    #     if not callable(schedule):
-    #         return "This task is asynchronous but django-async is not installed"
-    #     task = schedule(call_command, [command_config.name, user.pk, args, kwargs])
-    #     return task
-
     with monkeypatched(logging.LogRecord, "getMessage", getMessage):
         try:
-            management.call_command(command_config.name, *args, **kwargs)
+            output = management.call_command(command_config.name, *args, **kwargs)
         except Exception as error:
             return error
 

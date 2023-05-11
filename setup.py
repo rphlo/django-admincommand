@@ -11,11 +11,11 @@ def read(fname):
 
 setup(
     name="django-admincommand",
-    version="0.2.7.a",
+    version="0.2.7.b",
     description="Execute management commands from the Django admin",
     long_description=read("README.md"),
     author="dishults",
-    url="https://github.com/Hxperience1/django-admincommand",
+    url="https://github.com/rphlo/django-admincommand",
     packages=find_packages(),
     include_package_data=True,
     zip_safe=False,

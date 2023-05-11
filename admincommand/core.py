@@ -13,8 +13,6 @@ schedule = None
 
 # Cache variable to store runnable commands configuration
 _command_configs = {}
-output = StringIO()
-
 
 def get_admin_commands():
     if _command_configs:
@@ -81,11 +79,8 @@ def run_command(command_config, validated_form, user):
     kwargs["stdout"] = output
     with monkeypatched(logging.LogRecord, "getMessage", getMessage):
         try:
-            output = management.call_command(command_config.name, *args, **kwargs)
+            management.call_command(command_config.name, *args, **kwargs)
         except Exception as error:
             return error
 
-    value = output.getvalue()
-    output.seek(0)
-    output.truncate(0)
-    return value
+    return output.getvalue()

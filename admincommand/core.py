@@ -77,7 +77,8 @@ def run_command(command_config, validated_form, user):
         args = command_config.get_command_arguments(validated_form, user)
     else:
         args = []
-
+    output = StringIO()
+    kwargs["stdout"] = output
     with monkeypatched(logging.LogRecord, "getMessage", getMessage):
         try:
             output = management.call_command(command_config.name, *args, **kwargs)
